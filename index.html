@@ -498,7 +498,13 @@ form .pill { justify-self: start; margin-top: 8px; }
   // ---- hero: headline lines rise, then the stage lifts and the swish draws itself
   var hero = document.querySelector('.hero'), h1 = hero.querySelector('.display'), stage = document.getElementById('stage');
   requestAnimationFrame(function () { setTimeout(function () { hero.classList.add('in'); h1.classList.add('in'); }, still ? 0 : 120); });
-  setTimeout(function () { stage.classList.add('in'); drawSwish(); }, still ? 0 : 520);
+  // the stage lifts and draws once enough of it is on screen (straight away on tall screens)
+  var started = false, go = function () { if (started) return; started = true; stage.classList.add('in'); drawSwish(); };
+  if (still || !('IntersectionObserver' in window)) go();
+  else setTimeout(function () {
+    var so = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { so.disconnect(); go(); } }, { threshold: 0.45 });
+    so.observe(stage);
+  }, 520);
 
   function drawSwish() {
     var ribs = [].slice.call(stage.querySelectorAll('.rib')), lead = document.getElementById('swp'), tracer = stage.querySelector('.tracer');
