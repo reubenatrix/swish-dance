@@ -10,7 +10,7 @@ It is one static page with no build step: everything (HTML, CSS, JavaScript) is 
 ## The look (keep it consistent)
 - Clean, airy, editorial. Inter 500 with tight negative tracking (about -0.06em) on big headings; small 10px uppercase labels tracked out to 0.16em; pill-shaped buttons; big rounded panels (20 to 28px radius).
 - One accent: Swish terracotta `--accent: #d27867` (lighter `--accent2: #e9a493`). Navy from the old brand is `#011627`.
-- A serif italic (Instrument Serif, class `em.s`) highlights one or two words per heading. Don't use it more than that.
+- Headings are plain Inter throughout: no italic, no serif and no coloured accent words (a deliberate choice: it read as too "AI"). The serif italic is only used for the small "Swish" wordmark, which echoes the logo.
 - Light theme is the default; the moon/sun button switches to dark. Colours live in the CSS variables at the top of `<style>`.
 - Motion is calm: headings rise out of a mask, sections fade up as they scroll in (`.rv`, stagger with `style="--d:120ms"`).
   The hero "stage" is the one big moment: the terracotta swish draws itself, a glowing tracer runs along it, then the dancers are revealed and the ribbon weaves in front of them.
