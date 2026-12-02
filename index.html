@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swish Dance — Boutique ballroom in Dandenong South</title>
+<meta name="description" content="Boutique ballroom dance studio in Dandenong South since 2007. Junior, adult, awards and social classes, private lessons and wedding dances.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('swish-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+/* Swish Dance, after the Dotmatrix clean edition: Inter run tight on the big lines, tracked-out labels, pills,
+   one big rounded stage. The house accent is Swish's own terracotta; a serif italic carries the romance. */
+:root {
+  --bg: #f7f3ef; --panel: #efe8e1; --panel2: #e7ded5; --text: #1a1614; --muted: #6f6660; --faint: #a39890;
+  --line: #e4dbd2; --inv-bg: #1a1614; --inv-text: #fff; --hover: rgba(0,0,0,.05);
+  --accent: #d27867; --accent2: #e9a493; --navy: #011627;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --wrap: 1200px; --gutter: clamp(20px, 5vw, 24px);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0d0b0a; --panel: #171412; --panel2: #1f1b18; --text: #f5f0eb; --muted: #9c928a; --faint: #6a615a;
+  --line: #2a2522; --inv-bg: #f5f0eb; --inv-text: #14110f; --hover: rgba(255,255,255,.06);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.5 var(--sans);
+       -webkit-font-smoothing: antialiased; transition: background .4s, color .4s; overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4, p { margin: 0; }
+.wrap { max-width: calc(var(--wrap) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
+em.s { font: italic 400 1.08em/1 var(--serif); letter-spacing: -.02em; color: var(--accent); padding-right: .04em; }
+
+.display { font: 500 clamp(52px, 8.2vw, 122px)/1.0 var(--sans); letter-spacing: -.067em; }
+.h2 { font: 500 clamp(40px, 5.4vw, 78px)/1.04 var(--sans); letter-spacing: -.058em; }
+.lead { font: 400 18px/1.6 var(--sans); letter-spacing: -.025em; color: var(--muted); max-width: 34em; }
+.eyebrow { font: 500 10px/1.5 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--faint);
+           display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); flex: none; display: inline-block; }
+
+/* headline lines rise out of their own masks */
+.ln { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+.ln > span { display: block; transform: translateY(108%); transition: transform 1.2s var(--ease); }
+.ln:nth-child(2) > span { transition-delay: .09s; }
+.ln:nth-child(3) > span { transition-delay: .18s; }
+.in .ln > span { transform: none; }
+
+.pill { display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 22px; border-radius: 999px;
+        background: var(--inv-bg); color: var(--inv-text); font: 500 14px/1 var(--sans); letter-spacing: -.01em;
+        transition: transform .4s var(--ease), background .3s, opacity .3s; white-space: nowrap; border: 0; cursor: pointer; }
+.pill:hover { transform: translateY(-1px); opacity: .9; }
+.pill.ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+.pill.ghost:hover { background: var(--hover); opacity: 1; }
+.pill.warm { background: var(--accent); color: #fff; }
+.pill .arr { transition: transform .5s var(--ease); }
+.pill:hover .arr { transform: translateX(4px); }
+.ctas { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 36px; }
+
+/* header */
+.top { position: fixed; z-index: 50; inset: 0 0 auto; height: 76px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+       padding: 0 clamp(20px, 5.5vw, 80px); transition: background .4s, box-shadow .4s, height .4s var(--ease); }
+.top.scrolled { height: 64px; background: color-mix(in srgb, var(--bg) 78%, transparent);
+                -webkit-backdrop-filter: saturate(1.4) blur(18px); backdrop-filter: saturate(1.4) blur(18px); box-shadow: 0 1px 0 var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; font: italic 400 26px/1 var(--serif); letter-spacing: -.01em; }
+.brand svg { width: 22px; height: 30px; }
+.brand small { font: 500 9px/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--faint); font-style: normal; margin-top: 4px; }
+.nav { display: flex; gap: 2px; }
+.nav a { font: 400 14px/20px var(--sans); padding: 8px 16px; border-radius: 999px; opacity: .82; transition: background .25s, opacity .25s; }
+.nav a:hover { background: var(--hover); opacity: 1; }
+.tools { display: flex; gap: 8px; justify-content: flex-end; align-items: center; }
+.theme { width: 36px; height: 36px; border-radius: 50%; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; padding: 0; transition: background .25s; }
+.theme:hover { background: var(--hover); }
+.theme .sun { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 7px var(--text); transition: box-shadow .4s var(--ease); }
+:root[data-theme="dark"] .theme .sun { box-shadow: inset -5px -2px 0 0 var(--text); }
+
+/* hero */
+.hero { padding: 164px var(--gutter) 64px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.hero .eyebrow { justify-content: center; margin-bottom: 26px; }
+.hero .lead { margin-top: 27px; }
+.hero .fade { opacity: 0; transform: translateY(14px); transition: opacity 1s var(--ease), transform 1.2s var(--ease); }
+.hero.in .fade { opacity: 1; transform: none; }
+.hero.in .fade.d1 { transition-delay: .45s; } .hero.in .fade.d2 { transition-delay: .6s; } .hero.in .fade.d0 { transition-delay: .2s; }
+
+/* the stage: the swish draws itself, a bright tracer runs it, and the dancers step through */
+.stage { --text: #1a1614; --muted: #6f6660; --faint: #a39890; max-width: 1296px; margin: 0 auto; border-radius: 28px; background: radial-gradient(120% 90% at 50% 100%, #f3ece5, #e9dfd6); overflow: hidden; position: relative;
+         margin-inline: clamp(12px, 5vw, 72px); aspect-ratio: 16 / 9; min-height: 460px; isolation: isolate;
+         opacity: 0; transform: translateY(40px) scale(.975); transition: opacity 1.1s var(--ease), transform 1.3s var(--ease); }
+.stage.in { opacity: 1; transform: none; }
+@media (min-width: 1440px) { .stage { margin-inline: auto; } }
+.stage-bar { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; justify-content: space-between; padding: 22px 26px 0;
+             font: 400 12px/1 var(--sans); color: var(--faint); letter-spacing: -.005em; }
+.stage-bar > span:first-child { display: flex; align-items: center; gap: 9px; color: var(--muted); }
+.glow { position: absolute; z-index: 0; width: 70%; aspect-ratio: 1; left: 15%; top: 8%; border-radius: 50%;
+        background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 34%, transparent), transparent 70%);
+        opacity: 0; transition: opacity 2.4s ease 1.2s; filter: blur(10px); }
+.stage.lit .glow { opacity: 1; animation: breathe 7s ease-in-out 3s infinite; }
+@keyframes breathe { 50% { transform: scale(1.08); opacity: .75; } }
+.swish.front { z-index: 3; pointer-events: none; }
+.swish { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; overflow: visible; }
+.swish .rib { fill: none; stroke-linecap: round; }
+.swish .r1 { stroke: url(#rg); stroke-width: 62; }
+.swish .r2 { stroke: var(--accent2); stroke-width: 10; opacity: .55; }
+.swish .r3 { stroke: var(--accent); stroke-width: 1.4; opacity: .6; stroke-dasharray: 2 9; }
+.swish .tracer { fill: #fff; filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 18px var(--accent2)); opacity: 0; }
+.dancers { position: absolute; z-index: 2; bottom: -2%; left: 50%; height: 104%; transform: translateX(-50%); pointer-events: none; }
+.dancers img { height: 100%; width: auto; max-width: none; opacity: 0; transform: translateY(6%) scale(.97);
+               clip-path: inset(100% 0 0 0); transition: clip-path 1.6s var(--ease), opacity .8s ease, transform 1.8s var(--ease);
+               mix-blend-mode: multiply; }
+.stage.lit .dancers img { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+.words { position: absolute; z-index: 3; inset: 0; pointer-events: none; }
+.word { position: absolute; font: italic 400 clamp(22px, 2.6vw, 38px)/1 var(--serif); color: var(--text); opacity: 0;
+        transform: translateY(12px); transition: opacity 1s ease, transform 1.4s var(--ease); white-space: nowrap; }
+.word i { font-style: normal; font: 500 10px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--faint); display: block; margin-bottom: 8px; }
+.stage.lit .word { opacity: 1; transform: none; }
+.word.w1 { left: 7%; top: 34%; transition-delay: 1.6s; } .word.w2 { right: 7%; top: 26%; transition-delay: 1.9s; text-align: right; }
+.word.w3 { left: 9%; bottom: 14%; transition-delay: 2.2s; } .word.w4 { right: 8%; bottom: 18%; transition-delay: 2.5s; text-align: right; }
+.sparks { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.spark { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px #fff, 0 0 16px var(--accent2); }
+
+/* marquee */
+.marquee { overflow: hidden; padding: 56px 0 0; -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+           mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.track { display: flex; gap: 48px; width: max-content; animation: drift 38s linear infinite; }
+.track span { font: italic 400 clamp(34px, 4vw, 56px)/1 var(--serif); color: var(--faint); display: flex; align-items: center; gap: 48px; }
+.track span::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+@keyframes drift { to { transform: translateX(calc(-50% - 24px)); } }
+
+/* sections */
+.sec { padding: clamp(96px, 11vw, 160px) 0 0; }
+.sec .h2 { margin-bottom: clamp(48px, 5vw, 72px); }
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.split .lead { margin-top: 10px; font-size: 20px; line-height: 1.625; letter-spacing: -.015em; }
+
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 24px; }
+.card { display: flex; flex-direction: column; }
+.card .shot { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 3; background: #efe8e1; isolation: isolate; color: #1a1614; }
+:root[data-theme="dark"] .card .shot, :root[data-theme="dark"] .founder .portrait { background: #e4dad0; }
+.card .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%;
+                  filter: grayscale(1) contrast(1.05); transform: scale(1.04); transition: filter .7s, transform 1.4s var(--ease); }
+.card .shot img.cut { object-fit: contain; object-position: center bottom; padding-top: 18px; mix-blend-mode: multiply; }
+.card .shot .fill { position: absolute; inset: 0; background: var(--accent); clip-path: circle(0% at 50% 110%); transition: clip-path 1s var(--ease); opacity: .22; }
+@media (hover: hover) {
+  .card:hover .shot img { filter: none; transform: none; }
+  .card:hover .shot .fill { clip-path: circle(90% at 50% 110%); }
+}
+.card .shot .price { position: absolute; z-index: 2; left: 16px; top: 16px; height: 30px; padding: 0 12px; border-radius: 999px; display: flex; align-items: center;
+                     background: rgba(255,255,255,.78); color: #1a1614; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+                     font: 500 12px/1 var(--sans); letter-spacing: -.005em; }
+.card-meta { display: flex; align-items: center; gap: 10px; margin-top: 22px; font: 500 10px/1.5 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--faint); }
+.card h3 { font: 500 26px/1.2 var(--sans); letter-spacing: -.035em; margin-top: 10px; }
+.card p { font: 400 15px/1.65 var(--sans); color: var(--muted); margin-top: 8px; max-width: 30em; }
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.step { background: var(--panel); border-radius: 20px; padding: 28px 28px 36px; min-height: 260px; transition: background .4s; }
+.step:hover { background: var(--panel2); }
+.step .eyebrow { margin: 0 0 72px; }
+.step h3 { font: 500 24px/1.2 var(--sans); letter-spacing: -.035em; }
+.step p { font: 400 15px/1.65 var(--sans); color: var(--muted); margin-top: 12px; }
+
+/* wedding band */
+.band { margin-inline: clamp(12px, 5vw, 72px); border-radius: 28px; overflow: hidden; position: relative; min-height: 620px;
+        display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: #17110e; color: #f5f0eb; }
+@media (min-width: 1440px) { .band { max-width: 1296px; margin-inline: auto; } }
+.band .pic { position: relative; overflow: hidden; }
+.band .pic img { width: 100%; height: 118%; object-fit: cover; position: absolute; top: -9%; will-change: transform; }
+.band .copy { padding: clamp(40px, 6vw, 88px); display: flex; flex-direction: column; justify-content: center; }
+.band .h2 { color: #f5f0eb; margin-bottom: 24px; }
+.band .lead { color: #b9ada4; }
+.band .eyebrow { color: #8a7d74; }
+.band .ticks li { color: #f5f0eb; border-color: #33291f; }
+.band .ticks { border-color: #33291f; }
+.band .pill { background: #f5f0eb; color: #17110e; }
+.band .fee { margin-top: 28px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.band .fee b { font: italic 400 44px/1 var(--serif); color: var(--accent2); font-weight: 400; }
+.band .fee b small { font: 400 14px var(--sans); color: #8a7d74; }
+.ticks { list-style: none; margin: 28px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.ticks li { font-size: 15px; line-height: 1.6; padding: 13px 0 13px 26px; border-bottom: 1px solid var(--line); position: relative; }
+.ticks li::before { content: ""; position: absolute; left: 2px; top: 21px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+
+/* founder */
+.founder .portrait { border-radius: 24px; background: #efe8e1; isolation: isolate; overflow: hidden; position: relative; aspect-ratio: 4 / 5; }
+.founder .portrait img { position: absolute; bottom: 0; left: 50%; height: 94%; width: auto; max-width: none; transform: translateX(-50%); mix-blend-mode: multiply; }
+.founder .portrait .big { position: absolute; left: 24px; top: 18px; font: italic 400 clamp(120px, 14vw, 200px)/1 var(--serif); color: var(--accent); opacity: .18; letter-spacing: -.04em; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 40px; border-top: 1px solid var(--line); }
+.stats div { padding: 22px 0 0; }
+.stats b { display: block; font: 500 clamp(34px, 3.4vw, 48px)/1 var(--sans); letter-spacing: -.05em; }
+.stats span { font-size: 13px; color: var(--muted); }
+
+/* voices */
+.voices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.voice { background: var(--panel); border-radius: 20px; padding: 32px 32px 28px; display: flex; flex-direction: column; justify-content: space-between; min-height: 240px; }
+.voice blockquote { margin: 0; font: 400 clamp(22px, 2vw, 28px)/1.3 var(--sans); letter-spacing: -.035em; }
+.voice blockquote::before { content: "“"; font: italic 400 1.6em/0 var(--serif); color: var(--accent); vertical-align: -.35em; margin-right: .08em; }
+.voice cite { font: 500 10px/1.5 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--faint); font-style: normal; margin-top: 28px; display: block; }
+
+/* visit */
+.visit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.visit .box { background: var(--panel); border-radius: 20px; padding: 32px; }
+.visit dl { margin: 0; display: grid; gap: 22px; }
+.visit dt { font: 500 10px/1.5 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--faint); margin-bottom: 6px; }
+.visit dd { margin: 0; font: 500 22px/1.35 var(--sans); letter-spacing: -.03em; }
+.visit dd a { box-shadow: inset 0 -1px 0 var(--line); transition: box-shadow .3s; }
+.visit dd a:hover { box-shadow: inset 0 -2px 0 var(--accent); }
+form { display: grid; gap: 10px; }
+.field { display: grid; gap: 6px; }
+.field label { font: 500 10px/1.5 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--faint); }
+.field input, .field textarea, .field select { font: 400 15px/1.4 var(--sans); color: var(--text); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 14px; padding: 13px 14px; outline: none; transition: border-color .25s, box-shadow .25s; resize: vertical; width: 100%; }
+.field input:focus, .field textarea:focus, .field select:focus { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+form .pill { justify-self: start; margin-top: 8px; }
+
+.end { padding: clamp(140px, 15vw, 200px) var(--gutter) clamp(120px, 13vw, 170px); text-align: center; }
+.foot { border-top: 1px solid var(--line); padding: 64px 0 40px; }
+.foot-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
+.foot p { font-size: 14px; line-height: 1.7; color: var(--muted); max-width: 26em; margin-top: 18px; }
+.foot h4 { font: 500 10px/1.5 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--faint); margin-bottom: 18px; }
+.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.foot ul a { font-size: 14px; color: var(--muted); transition: color .25s; }
+.foot ul a:hover { color: var(--text); }
+.foot-fine { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; color: var(--faint); }
+
+.rv { opacity: 0; transform: translateY(24px); transition: opacity 1s var(--ease), transform 1.2s var(--ease); transition-delay: var(--d, 0ms); }
+.rv.in { opacity: 1; transform: none; }
+
+@media (max-width: 1100px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) {
+  .band { grid-template-columns: minmax(0, 1fr); }
+  .band .pic { min-height: 360px; }
+  .split, .visit, .voices, .foot-grid { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .step { min-height: 0; } .step .eyebrow { margin-bottom: 40px; }
+}
+@media (max-width: 760px) {
+  .top { grid-template-columns: auto 1fr; padding: 0 16px; height: 64px; }
+  .nav { display: none; }
+  .hero { padding-top: 120px; }
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .stage { border-radius: 20px; margin-inline: 12px; aspect-ratio: 4 / 5; min-height: 0; }
+  .band { margin-inline: 12px; border-radius: 20px; }
+  .word.w1, .word.w2, .word.w4 { display: none; }
+  .word.w3 { bottom: 8%; }
+  .stage-bar > span:last-child { display: none; }
+  .row2 { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv, .stage, .hero .fade { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .ln > span { transform: none; transition: none; }
+  .dancers img { opacity: 1; transform: none; clip-path: none; transition: none; }
+  .word { opacity: 1; transform: none; transition: none; }
+  .track { animation: none; } .glow { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#" aria-label="Swish Dance home">
+    <svg viewBox="0 0 22 30" aria-hidden="true"><path d="M17 3C9 1 3 6 7 11s11 6 9 12-9 6-13 3" fill="none" stroke="#d27867" stroke-width="3.4" stroke-linecap="round"/></svg>
+    <span>Swish<br><small>Dance</small></span>
+  </a>
+  <nav class="nav">
+    <a href="#classes">Classes</a><a href="#wedding">Wedding</a><a href="#about">About</a><a href="#visit">Visit</a>
+  </nav>
+  <div class="tools">
+    <button class="theme" aria-label="Switch light and dark"><span class="sun"></span></button>
+    <a class="pill sm" href="#visit" style="height:36px;padding:0 16px;font-weight:400">Book a class</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <p class="eyebrow fade d0"><span class="dot"></span>Boutique ballroom · Dandenong South · Since 2007</p>
+    <h1 class="display">
+      <span class="ln"><span>Where every step</span></span>
+      <span class="ln"><span>tells a <em class="s">story.</em></span></span>
+    </h1>
+    <p class="lead fade d1">A small, friendly ballroom studio with one of the best floors in Melbourne’s south east. Kids, adults, competitors and couples, all welcome. No experience needed.</p>
+    <div class="ctas fade d2">
+      <a class="pill" href="#visit">Book a class <span class="arr">→</span></a>
+      <a class="pill ghost" href="#classes">See classes and prices</a>
+    </div>
+  </section>
+
+  <div class="stage" id="stage">
+    <div class="stage-bar"><span><span class="dot"></span>Now on the floor</span><span>Unit 7 / 10 Assembly Drive</span></div>
+    <div class="glow"></div>
+    <svg class="swish" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f4c6b8"/><stop offset=".55" stop-color="#d27867"/><stop offset="1" stop-color="#b85a49"/>
+        </linearGradient>
+      </defs>
+      <path id="swp" class="rib r1" d="M1290 150 C 1080 30, 640 60, 620 250 S 1020 430, 1000 620 S 640 880, 330 760"/>
+      <path class="rib r2" d="M1330 190 C 1110 70, 690 100, 668 270 S 1065 450, 1045 640 S 680 905, 365 800"/>
+      <path class="rib r3" d="M260 210 C 480 120, 760 120, 940 230 S 1320 420, 1380 620"/>
+      <circle class="tracer" r="7"/>
+    </svg>
+    <div class="dancers"><img src="https://www.swishdance.com.au/wp-content/uploads/2023/07/dynamic-portrait-young-emotive-dancers-black-outfits-dancing-ballroom-dance-isolated-white-background-733x1024.png" alt="A ballroom couple in black, mid-dance"></div>
+    <svg class="swish front" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><clipPath id="lo"><rect x="0" y="560" width="1600" height="400"/></clipPath></defs>
+      <path class="rib r1" clip-path="url(#lo)" d="M1290 150 C 1080 30, 640 60, 620 250 S 1020 430, 1000 620 S 640 880, 330 760"/>
+    </svg>
+    <div class="words">
+      <div class="word w1"><i>Juniors</i>Find their feet</div>
+      <div class="word w2"><i>Adults</i>Dance first, think later</div>
+      <div class="word w3"><i>Awards</i>Poise and footwork</div>
+      <div class="word w4"><i>Couples</i>Your first dance</div>
+    </div>
+    <div class="sparks" aria-hidden="true"></div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>Waltz</span><span>Foxtrot</span><span>Junior classes</span><span>Awards</span><span>Social nights</span><span>Private lessons</span><span>First dances</span>
+      <span>Waltz</span><span>Foxtrot</span><span>Junior classes</span><span>Awards</span><span>Social nights</span><span>Private lessons</span><span>First dances</span>
+    </div>
+  </div>
+
+  <section class="sec" id="classes">
+    <div class="wrap">
+      <div class="split">
+        <h2 class="h2 rv">Classes for every <em class="s">age</em> and stage.</h2>
+        <p class="lead rv" style="--d:120ms">Group classes are $16 a person, pay as you go. Beginners to advanced, kids to grown-ups. Ask about the current schedule and we’ll find the right class for you.</p>
+      </div>
+      <div class="cards" style="margin-top:72px">
+        <a class="card rv" href="#visit">
+          <div class="shot"><span class="fill"></span><img class="cut" src="https://www.swishdance.com.au/wp-content/uploads/2023/08/Rectangle-22-1024x1024.png" alt="Two children dancing together" loading="lazy"><span class="price">$16 a class</span></div>
+          <div class="card-meta"><span class="dot"></span>Juniors</div>
+          <h3>Junior classes</h3>
+          <p>A solid start for young dancers. Coordination, flexibility and confidence, with plenty of new friends along the way.</p>
+        </a>
+        <a class="card rv" href="#visit" style="--d:100ms">
+          <div class="shot"><span class="fill"></span><img class="cut" src="https://www.swishdance.com.au/wp-content/uploads/2023/08/adult.png" alt="An adult couple in a ballroom dip" loading="lazy"><span class="price">$16 a class</span></div>
+          <div class="card-meta"><span class="dot"></span>Adults</div>
+          <h3>Adult classes</h3>
+          <p>Beginner to advanced. Learn the fundamentals, build fitness and posture, and find your own way of moving.</p>
+        </a>
+        <a class="card rv" href="#visit" style="--d:200ms">
+          <div class="shot"><span class="fill"></span><img src="https://www.swishdance.com.au/wp-content/uploads/2023/08/Mask-group-1-1024x1024.png" alt="A couple in a dramatic ballroom hold" loading="lazy"><span class="price">$16 a class</span></div>
+          <div class="card-meta"><span class="dot"></span>Competitive</div>
+          <h3>Awards classes</h3>
+          <p>Technique, poise, footwork and stage presence, with showcases and competitions to work towards.</p>
+        </a>
+        <a class="card rv" href="#visit">
+          <div class="shot"><span class="fill"></span><img class="cut" src="https://www.swishdance.com.au/wp-content/uploads/2023/07/Group-5-925x1024.png" alt="A couple in black dancing in front of a terracotta swish" loading="lazy"><span class="price">$16 a class</span></div>
+          <div class="card-meta"><span class="dot"></span>Social</div>
+          <h3>Instructional social</h3>
+          <p>A lesson, then time to practise and mingle. The relaxed way to pick up new moves and sharpen your social dancing.</p>
+        </a>
+        <a class="card rv" href="#visit" style="--d:100ms">
+          <div class="shot"><span class="fill"></span><img class="cut" src="https://www.swishdance.com.au/wp-content/uploads/2023/07/fulllength-portrait-young-couple-practising-ballroom-dancing-isolated-white-studio-background-1-920x1024.png" alt="A young couple practising ballroom" loading="lazy"><span class="price">$85 / hr · $45 / half</span></div>
+          <div class="card-meta"><span class="dot"></span>One on one</div>
+          <h3>Private lessons</h3>
+          <p>Lessons built around your goals, whether that’s your first steps or getting ready for competition.</p>
+        </a>
+        <a class="card rv" href="#wedding" style="--d:200ms">
+          <div class="shot"><span class="fill"></span><img src="https://www.swishdance.com.au/wp-content/uploads/2023/08/Mask-group-1024x1024.png" alt="A newly married couple twirling" loading="lazy"><span class="price">$80 / hr</span></div>
+          <div class="card-meta"><span class="dot"></span>Couples</div>
+          <h3>Wedding dances</h3>
+          <p>A first dance choreographed to your song, taught at your pace, so you can enjoy the moment.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="split">
+        <h2 class="h2 rv">Dance first.<br><em class="s">Think later.</em></h2>
+        <p class="lead rv" style="--d:120ms">Ballroom is good for more than your footwork. Here’s what our dancers tell us they get out of it.</p>
+      </div>
+      <ol class="steps">
+        <li class="step rv"><p class="eyebrow">01</p><h3>Confidence</h3><p>Every class builds it, on the floor and off it.</p></li>
+        <li class="step rv" style="--d:80ms"><p class="eyebrow">02</p><h3>Creativity</h3><p>Music, partnering and expression. Dance gives you a new way to say things.</p></li>
+        <li class="step rv" style="--d:160ms"><p class="eyebrow">03</p><h3>Less stress, better posture</h3><p>An hour on the floor clears the head and straightens the back.</p></li>
+        <li class="step rv"><p class="eyebrow">04</p><h3>Fitness and stamina</h3><p>A proper workout that doesn’t feel like one.</p></li>
+        <li class="step rv" style="--d:80ms"><p class="eyebrow">05</p><h3>Lasting friendships</h3><p>Many of our dancers came for a class and stayed for the people.</p></li>
+        <li class="step rv" style="--d:160ms"><p class="eyebrow">06</p><h3>Memories</h3><p>From a child’s first showcase to a couple’s first dance.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="wedding">
+    <div class="band rv">
+      <div class="pic"><img data-par src="https://www.swishdance.com.au/wp-content/uploads/2023/08/Mask-group-1024x1024.png" alt="A couple twirling on their wedding night" loading="lazy"></div>
+      <div class="copy">
+        <p class="eyebrow"><span class="dot"></span>Wedding dance classes</p>
+        <h2 class="h2">Your song.<br>Your <em class="s">first dance.</em></h2>
+        <p class="lead">A romantic waltz or a lively foxtrot. We choreograph a dance to your song and teach it to you both, so on the night you’re enjoying it, not counting steps.</p>
+        <ul class="ticks">
+          <li>Have fun and connect as a couple</li>
+          <li>Learn the basics, partnering and graceful movement</li>
+          <li>Walk onto the floor feeling confident</li>
+        </ul>
+        <div class="fee"><b>$80 <small>an hour</small></b><a class="pill" href="#visit">Plan your first dance <span class="arr">→</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec founder" id="about">
+    <div class="wrap split">
+      <div class="portrait rv"><span class="big">S</span><img src="https://www.swishdance.com.au/wp-content/uploads/2023/07/fulllength-portrait-young-couple-practising-ballroom-dancing-isolated-white-studio-background-1-920x1024.png" alt="A couple practising ballroom" loading="lazy"></div>
+      <div>
+        <p class="eyebrow rv"><span class="dot"></span>About Swish</p>
+        <h2 class="h2 rv" style="margin-bottom:28px">Fifty years on the floor, and <em class="s">still in love.</em></h2>
+        <p class="lead rv" style="--d:100ms">Founder Peter Head fell for ballroom more than five decades ago. He has spent that time in DanceSport as a competitor and studio owner, and opened Swish Dance in 2007.</p>
+        <p class="lead rv" style="--d:160ms;margin-top:18px">The idea was simple: a supportive, inclusive studio where dancers of every age and level can learn properly and feel at home.</p>
+        <div class="stats rv" style="--d:220ms">
+          <div><b data-count="2007">2007</b><span>Doors opened</span></div>
+          <div><b data-count="50" data-suffix="+">50+</b><span>Years dancing</span></div>
+          <div><b data-count="6">6</b><span>Ways to dance</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2 class="h2 rv">Kind words from <em class="s">the floor.</em></h2>
+      <div class="voices">
+        <figure class="voice rv" style="margin:0"><blockquote>An amazing space with the best floor, friendly people and a very patient teacher in Pete.</blockquote><cite>Glenys H.</cite></figure>
+        <figure class="voice rv" style="margin:0;--d:100ms"><blockquote>Fun and inviting. I learn something every week, I’ve made lifelong friends, and it’s the highlight of my week.</blockquote><cite>Brittany D.</cite></figure>
+        <figure class="voice rv" style="margin:0"><blockquote>Excellent, experienced teachers and an open room. My children love their classes.</blockquote><cite>Anna S.</cite></figure>
+        <figure class="voice rv" style="margin:0;--d:100ms"><blockquote>Peter made our first dance a success. We’re coming back for ballroom classes after the honeymoon.</blockquote><cite>Kas W.</cite></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="visit">
+    <div class="wrap">
+      <div class="split">
+        <h2 class="h2 rv">Come and <em class="s">try a class.</em></h2>
+        <p class="lead rv" style="--d:120ms">Call, email, drop in or send a note below. Tell us who’s dancing and what you’re after, and we’ll suggest the right class and time.</p>
+      </div>
+      <div class="visit" style="margin-top:56px">
+        <div class="box rv">
+          <dl>
+            <div><dt>Studio</dt><dd>Unit 7 / 10 Assembly Drive<br>Dandenong South VIC 3175</dd></div>
+            <div><dt>Phone</dt><dd><a href="tel:+61423862420">0423 862 420</a></dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:info@swishdance.com.au">info@swishdance.com.au</a></dd></div>
+            <div><dt>Follow</dt><dd><a href="https://www.facebook.com/SwishDance/" rel="noopener">Facebook</a></dd></div>
+          </dl>
+        </div>
+        <form class="box rv" style="--d:100ms" onsubmit="event.preventDefault();this.querySelector('.pill').textContent='Thanks, we’ll be in touch';">
+          <div class="row2">
+            <div class="field"><label for="n">Name</label><input id="n" required></div>
+            <div class="field"><label for="p">Phone</label><input id="p" type="tel"></div>
+          </div>
+          <div class="field"><label for="e">Email</label><input id="e" type="email" required></div>
+          <div class="field"><label for="c">Interested in</label>
+            <select id="c"><option>Junior classes</option><option>Adult classes</option><option>Awards classes</option><option>Instructional social</option><option>Private lessons</option><option>Wedding dance</option></select></div>
+          <div class="field"><label for="m">Message</label><textarea id="m" rows="4"></textarea></div>
+          <button class="pill warm" type="submit">Send message <span class="arr">→</span></button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="end">
+    <h2 class="display rv" style="font-size:clamp(48px,7vw,100px)">Your first step<br>is the <em class="s">easy one.</em></h2>
+    <div class="ctas rv" style="--d:150ms"><a class="pill" href="tel:+61423862420">Call 0423 862 420</a><a class="pill ghost" href="#classes">Browse classes</a></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="brand" href="#"><svg viewBox="0 0 22 30" aria-hidden="true"><path d="M17 3C9 1 3 6 7 11s11 6 9 12-9 6-13 3" fill="none" stroke="#d27867" stroke-width="3.4" stroke-linecap="round"/></svg><span>Swish<br><small>Dance</small></span></a>
+        <p>A boutique ballroom studio in Dandenong South, teaching dancers of every age and level since 2007.</p></div>
+      <div><h4>Dance</h4><ul><li><a href="#classes">Classes</a></li><li><a href="#wedding">Wedding dances</a></li><li><a href="#classes">Private lessons</a></li></ul></div>
+      <div><h4>Studio</h4><ul><li><a href="#about">About</a></li><li><a href="#visit">Visit and contact</a></li><li><a href="https://www.facebook.com/SwishDance/" rel="noopener">Facebook</a></li></ul></div>
+    </div>
+    <div class="foot-fine">© Swish Dance Centre. Unit 7 / 10 Assembly Drive, Dandenong South VIC 3175.</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var clamp = function (v) { return Math.min(1, Math.max(0, v)); };
+  var ease = function (t) { return 1 - Math.pow(1 - t, 3); };
+
+  document.querySelector('.theme').addEventListener('click', function () {
+    var t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = t; try { localStorage.setItem('swish-theme', t); } catch (e) {}
+  });
+  var top = document.querySelector('.top');
+  var onScroll = function () { top.classList.toggle('scrolled', scrollY > 24); };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // ---- hero: headline lines rise, then the stage lifts and the swish draws itself
+  var hero = document.querySelector('.hero'), h1 = hero.querySelector('.display'), stage = document.getElementById('stage');
+  requestAnimationFrame(function () { setTimeout(function () { hero.classList.add('in'); h1.classList.add('in'); }, still ? 0 : 120); });
+  setTimeout(function () { stage.classList.add('in'); drawSwish(); }, still ? 0 : 520);
+
+  function drawSwish() {
+    var ribs = [].slice.call(stage.querySelectorAll('.rib')), lead = document.getElementById('swp'), tracer = stage.querySelector('.tracer');
+    var L = lead.getTotalLength();
+    ribs.forEach(function (r) { var l = r.getTotalLength(); r._l = l; if (!r.classList.contains('r3')) { r.style.strokeDasharray = l; r.style.strokeDashoffset = still ? 0 : l; } else r.style.opacity = still ? .6 : 0; });
+    if (still) { stage.classList.add('lit'); return; }
+    var t0 = performance.now(), dur = 1900;
+    setTimeout(function () { stage.classList.add('lit'); }, 700);
+    (function tick(now) {
+      var t = now - t0;
+      ribs.forEach(function (r, i) {
+        var p = ease(clamp((t - i * 140) / dur));
+        if (r.classList.contains('r3')) { r.style.opacity = .6 * clamp((t - 900) / 800); return; }
+        r.style.strokeDashoffset = r._l * (1 - p);
+      });
+      var p = ease(clamp(t / dur)), pt = lead.getPointAtLength(L * p);
+      tracer.setAttribute('cx', pt.x); tracer.setAttribute('cy', pt.y);
+      tracer.style.opacity = p <= 0 ? 0 : 1 - clamp((t - dur) / 400);
+      if (t % 3 < 1.2 && p < 1) spark(pt, lead);
+      if (t < dur + 500) requestAnimationFrame(tick); else idle();
+    })(t0);
+  }
+
+  // sparks shed by the tracer, in stage pixels
+  var sparkBox = stage.querySelector('.sparks');
+  function spark(pt, path) {
+    var svg = path.ownerSVGElement, m = svg.getScreenCTM(), r = stage.getBoundingClientRect();
+    var x = pt.x * m.a + m.e - r.left, y = pt.y * m.d + m.f - r.top;
+    var s = document.createElement('span'); s.className = 'spark';
+    s.style.left = x + 'px'; s.style.top = y + 'px'; sparkBox.appendChild(s);
+    var dx = (Math.random() - .5) * 60, dy = (Math.random() - .2) * 50;
+    s.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(0)', opacity: 0 }],
+              { duration: 900 + Math.random() * 600, easing: 'cubic-bezier(.16,1,.3,1)' }).onfinish = function () { s.remove(); };
+  }
+
+  // once drawn, the ribbon keeps swaying gently and the tracer takes a slow lap every few seconds
+  function idle() {
+    var r1s = stage.querySelectorAll('.r1'), r2 = stage.querySelector('.r2'), lead = document.getElementById('swp'), tracer = stage.querySelector('.tracer');
+    var L = lead.getTotalLength(), t0 = performance.now(), lap = 5200;
+    (function loop(now) {
+      var t = (now - t0) / 1000;
+      r1s.forEach(function (r1) { r1.style.transform = 'translate(' + Math.sin(t * .5) * 8 + 'px,' + Math.cos(t * .4) * 6 + 'px)'; });
+      r2.style.transform = 'translate(' + Math.sin(t * .5 + .8) * 12 + 'px,' + Math.cos(t * .4 + .6) * 9 + 'px)';
+      var lt = ((now - t0) % (lap + 2600)) / lap;
+      if (lt <= 1) {
+        var pt = lead.getPointAtLength(L * lt);
+        tracer.setAttribute('cx', pt.x + Math.sin(t * .5) * 8); tracer.setAttribute('cy', pt.y + Math.cos(t * .4) * 6);
+        tracer.style.opacity = Math.sin(lt * Math.PI) * .9;
+        if (Math.random() < .25) spark(pt, lead);
+      } else tracer.style.opacity = 0;
+      requestAnimationFrame(loop);
+    })(t0);
+  }
+
+  // pointer parallax: dancers, ribbon and words sit on different planes
+  if (!still && matchMedia('(hover: hover)').matches) {
+    var planes = [[stage.querySelector('.dancers'), 10, 'translateX(-50%) '], [stage.querySelector('.swish'), -18, ''], [stage.querySelector('.swish.front'), -18, ''], [stage.querySelector('.words'), 26, ''], [stage.querySelector('.glow'), -30, '']];
+    var tx = 0, ty = 0, cx = 0, cy = 0;
+    stage.addEventListener('pointermove', function (e) { var r = stage.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width - .5; ty = (e.clientY - r.top) / r.height - .5; });
+    stage.addEventListener('pointerleave', function () { tx = ty = 0; });
+    (function pl() {
+      cx += (tx - cx) * .06; cy += (ty - cy) * .06;
+      planes.forEach(function (p) { p[0].style.transform = p[2] + 'translate3d(' + cx * p[1] + 'px,' + cy * p[1] * .6 + 'px,0)'; });
+      requestAnimationFrame(pl);
+    })();
+  }
+
+  // ---- reveals, the count-ups, and the slow parallax on the wedding photo
+  var countUp = function (el) {
+    var to = +el.dataset.count, from = to > 1000 ? to - 40 : 0, suf = el.dataset.suffix || '', t0 = performance.now();
+    (function c(now) { var p = ease(clamp((now - t0) / 1600)); el.textContent = Math.round(from + (to - from) * p) + suf; if (p < 1) requestAnimationFrame(c); })(t0);
+  };
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in'); io.unobserve(e.target);
+      if (!still) e.target.querySelectorAll('[data-count]').forEach(countUp);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
+  document.querySelectorAll('.rv').forEach(function (el) { if (still) el.classList.add('in'); else io.observe(el); });
+
+  var par = document.querySelector('[data-par]');
+  if (par && !still) addEventListener('scroll', function () {
+    var r = par.parentNode.getBoundingClientRect(), p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+    par.style.transform = 'translateY(' + p * -60 + 'px)';
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
